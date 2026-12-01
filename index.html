@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sampath Reddy Bagepalli | PLC & Embedded Engineer</title>
+<meta name="description" content="Portfolio of Sampath Reddy Bagepalli, an ECE graduate working in Siemens PLC and CNC commissioning and embedded systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5fb; --surface:#ffffff; --ink:#142038; --muted:#56637d; --line:#d8dfee;
+  --accent:#2740ff; --accent-ink:#ffffff; --good:#0e8f6b; --bar:#e3e9f6;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1626; --surface:#17203a; --ink:#e8edf9; --muted:#9aa7c4; --line:#2a3658;
+    --accent:#8ea0ff; --accent-ink:#0f1626; --good:#4fd1a5; --bar:#26314f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1626; --surface:#17203a; --ink:#e8edf9; --muted:#9aa7c4; --line:#2a3658;
+  --accent:#8ea0ff; --accent-ink:#0f1626; --good:#4fd1a5; --bar:#26314f; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.02em}
+section{padding:88px 0 24px}
+.lead{color:var(--muted);max-width:56ch;margin:12px 0 40px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.25rem var(--head);text-decoration:none;letter-spacing:-.02em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--accent)}
+.tools{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.icon{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font-size:1.1rem}
+#menu{display:none}
+@media (max-width:720px){
+  #menu{display:inline-block}
+  nav{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px 24px 16px}
+  nav a{display:block;padding:12px 0}
+}
+
+/* hero */
+#home{padding-top:72px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.035em}
+.hero p{color:var(--muted);max-width:46ch;margin:20px 0 32px;font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px}
+.plot header{position:static;background:none;border:0;display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);padding-bottom:8px}
+.plot svg{width:100%;height:auto;display:block}
+.grid line{stroke:var(--line);stroke-width:1}
+.curve{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s ease-out forwards}
+.dot{fill:var(--good);opacity:0;animation:pop .3s 2.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.plot small{display:block;color:var(--muted);font-size:.85rem;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}.dot{animation:none;opacity:1}html{scroll-behavior:auto}}
+
+/* about */
+.about{display:grid;grid-template-columns:200px 1fr;gap:48px}
+@media (max-width:720px){.about{grid-template-columns:1fr;gap:24px}}
+.mono{width:160px;height:160px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 3.2rem var(--head);letter-spacing:-.03em}
+.about p{margin:0 0 16px;max-width:62ch}
+.quote{font:500 1.3rem var(--head);color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font:700 1.5rem var(--head)}
+.facts span{color:var(--muted);font-size:.95rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+@media (max-width:860px){.skills{grid-template-columns:1fr;gap:32px}}
+.skills h3{font-size:1.2rem;margin-bottom:16px}
+.row{margin-bottom:16px}
+.row div{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+.row em{font-style:normal;color:var(--muted)}
+.track{height:8px;background:var(--bar);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:99px;font-size:.95rem}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr auto;gap:12px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj h3{font-size:1.5rem}
+.proj p{margin:8px 0 14px;color:var(--muted);max-width:60ch}
+.proj .links{display:flex;gap:16px;align-items:flex-start;font-weight:600}
+.proj .links a{text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:620px){.proj{grid-template-columns:1fr}}
+.tag{display:inline-block;background:var(--bar);padding:3px 10px;border-radius:6px;font-size:.9rem;margin:0 6px 6px 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:120px;resize:vertical}
+.social{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.social a{font-weight:600;text-underline-offset:4px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">&lt;Sampath /&gt;</a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="theme" aria-label="Switch light or dark theme">◐</button>
+      <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1>Hi, I’m Sampath Reddy Bagepalli</h1>
+      <p>An ECE graduate who commissions Siemens CNC and PLC systems and builds embedded firmware. I work across automation controls and embedded hardware.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="plot" role="img" aria-label="A digital signal waveform switching between high and low">
+      <header><span>CAN bus</span><span>TX line</span></header>
+      <svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="grid">
+          <line x1="10" y1="20" x2="310" y2="20"/><line x1="10" y1="70" x2="310" y2="70"/>
+          <line x1="10" y1="120" x2="310" y2="120"/><line x1="10" y1="170" x2="310" y2="170"/>
+        </g>
+        <path class="curve" pathLength="1" d="M10 150 H40 V50 H70 V150 H90 V50 H130 V150 H150 V50 H170 V150 H215 V50 H235 V150 H260 V50 H304"/>
+        <circle class="dot" cx="304" cy="50" r="6"/>
+      </svg>
+      <small>Two ECUs, one bus: switches in, lights out.</small>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <p class="lead">A little about who I am and where I’m headed.</p>
+  <div class="about">
+    <div class="mono" aria-hidden="true">SR</div>
+    <div>
+      <p>Hello! I’m Sampath, an Electronics and Communication Engineering graduate with hands-on experience commissioning SINUMERIK 828D CNC machines and programming Siemens PLCs, backed by training in embedded systems.</p>
+      <p>I’ve worked directly with these systems in real-time field environments, so I know how to integrate, handle and troubleshoot both automation controls and embedded hardware. I speak English, Telugu, Hindi and Kannada.</p>
+      <p class="quote">Committed to continuous learning and professional growth.</p>
+      <div class="facts">
+        <div><b>Siemens</b><span>PLC &amp; CNC platforms</span></div>
+        <div><b>8.1</b><span>B.Tech CGPA</span></div>
+        <div><b>3</b><span>Projects built</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>My skills</h2>
+  <p class="lead">The controllers, drives, languages and tools I work with.</p>
+  <div class="skills">
+    <div>
+      <h3>PLCs &amp; CNC</h3>
+      <div class="chips"><span class="chip">TIA Portal (V17–V21)</span><span class="chip">SIMATIC Manager (STEP 7)</span><span class="chip">SINUMERIK 808D / 828D / 840D / ONE</span><span class="chip">SIMATIC S7-300 / 1200 / 1500</span><span class="chip">WinCC HMI</span></div>
+      
+      
+    </div>
+    <div>
+      <h3>Drives</h3>
+      <div class="chips"><span class="chip">SINAMICS V20 / V90</span><span class="chip">SINAMICS G120 / S120 / S200</span><span class="chip">SIMOREG 6RA80</span><span class="chip">SINAMICS STARTER</span></div>
+      
+      
+    </div>
+    <div>
+      <h3>Embedded &amp; programming</h3>
+      <div class="chips">
+        <span class="chip">C</span><span class="chip">C++</span><span class="chip">Embedded C</span><span class="chip">ARM7 (LPC2129)</span>
+        <span class="chip">RTOS</span><span class="chip">Linux internals</span><span class="chip">Device driver basics</span>
+      </div>
+    </div>
+    <div>
+      <h3>Protocols</h3>
+      <div class="chips"><span class="chip">CAN</span><span class="chip">UART</span><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">PROFINET</span><span class="chip">PROFIBUS</span><span class="chip">TCP/IP</span></div>
+    </div>
+    <div>
+      <h3>Software &amp; tools</h3>
+      <div class="chips">
+        <span class="chip">Keil uVision</span><span class="chip">Proteus</span><span class="chip">Vector CANoe</span><span class="chip">Flash Magic</span><span class="chip">Linux (Ubuntu)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience &amp; education</h2>
+  <p class="lead">Where I’ve worked, trained and studied.</p>
+  <div>
+    <article class="proj">
+      <div><h3>PLC &amp; commissioning engineer</h3><p>Tekcel Automation Pvt Ltd. Programmed and commissioned Siemens PLC logic and CNC controls, and set up, tuned and troubleshot SINAMICS and SIMOREG drives. Travelled to customer sites including BHEL (Haridwar), BEML (KGF) and CMTI for installation, retrofitting and breakdown support, fixing multi-axis positioning errors, clamping faults and drive-interlock issues.</p></div>
+      <div class="links"><span>Sep 2025 – Oct 2026</span></div>
+    </article>
+    <article class="proj">
+      <div><h3>Advanced course in embedded systems</h3><p>Vector India Pvt Ltd (batch V24BE7). Daily coding labs in C, C++, Embedded C and data structures, ARM7 (LPC2129) peripheral drivers and bare-metal firmware, Linux internals, TCP/IP socket programming and RTOS.</p></div>
+      <div class="links"><span>Jan 2025 – Aug 2025</span></div>
+    </article>
+    <article class="proj">
+      <div><h3>B.Tech in ECE</h3><p>Kalasalingam Academy of Research and Education. CGPA 8.1.</p></div>
+      <div class="links"><span>2021 – 2024</span></div>
+    </article>
+    <article class="proj">
+      <div><h3>Diploma in ECE</h3><p>Loyola Polytechnic (YSRR), Pulivendula. Grade 81%.</p></div>
+      <div class="links"><span>2018 – 2021</span></div>
+    </article>
+    <article class="proj">
+      <div><h3>Secondary school certificate</h3><p>The Nandyal Public School (CBSE). Grade 86%.</p></div>
+      <div class="links"><span>2017 – 2018</span></div>
+    </article>
+    <article class="proj">
+      <div><h3>IT Essentials: PC software and hardware</h3><p>Certificate from Cisco Networking Academy.</p></div>
+      <div class="links"><span>Certificate</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My projects</h2>
+  <p class="lead">Hardware projects built around ARM microcontrollers and embedded communication protocols.</p>
+  <div>
+    <article class="proj">
+      <div>
+        <h3>Vehicle control system using CAN</h3>
+        <p>A two-node ECU setup over CAN on two ARM7 (LPC2129) boards. The Body Control Module reads physical switches and sends commands to the Lighting Control Module, which controls the headlights and indicators. Live status symbols show on a 2x16 LCD.</p>
+        <span class="tag">Embedded C</span><span class="tag">LPC2129</span><span class="tag">CAN</span><span class="tag">Keil uVision</span><span class="tag">Flash Magic</span>
+      </div>
+    </article>
+    <article class="proj">
+      <div>
+        <h3>RFID smart attendance system</h3>
+        <p>A real-time employee attendance logger using an LPC2129, an RFID reader and a DS1307 RTC module over I2C and UART to record accurate check-in timestamps.</p>
+        <span class="tag">Embedded C</span><span class="tag">LPC2129</span><span class="tag">I2C</span><span class="tag">UART</span><span class="tag">DS1307 RTC</span><span class="tag">Keil uVision</span>
+      </div>
+    </article>
+    <article class="proj">
+      <div>
+        <h3>Automatic medical reminder system</h3>
+        <p>A connected alert system that notifies patients about daily medication schedules, prescription refills and upcoming appointments.</p>
+        <span class="tag">Embedded C</span><span class="tag">Microcontroller interfacing</span><span class="tag">IoT</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead">Have an idea, an opportunity, or just want to say hi? Send me a message.</p>
+  <div class="contact">
+    <form id="form">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Message<textarea name="m" required></textarea></label>
+      <button class="btn main" type="submit">Send message</button>
+    </form>
+    <ul class="social">
+      <li><a href="mailto:sampath.bagepalli@gmail.com">sampath.bagepalli@gmail.com</a></li>
+      
+      
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© Sampath Reddy Bagepalli. Built with HTML, CSS and JavaScript.</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, nav=document.getElementById('nav'), menu=document.getElementById('menu');
+  menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+  }
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target;
+    location.href='mailto:sampath.bagepalli@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.n.value)+'&body='+encodeURIComponent(f.m.value);
+  });
+})();
+</script>
+</body>
+</html>
